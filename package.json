@@ -32,12 +32,12 @@
     "@fancyapps/ui": "^6.1.15",
     "astro": "^7.3.5",
     "smartypants": "^0.2.2",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.63.0",
-    "@trivago/prettier-plugin-sort-imports": "6.0.2",
+    "@trivago/prettier-plugin-sort-imports": "7.0.0",
     "@types/node": "^26.6.3",
     "@vitest/coverage-v8": "^5.0.3",
     "knip": "^6.39.0",
