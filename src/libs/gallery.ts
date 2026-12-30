@@ -1,6 +1,6 @@
 const IMAGE_EXTENSION = /\.(jpg|jpeg|png|webp)$/i;
 
-export const EAGER_IMAGE_COUNT = 20;
+export const EAGER_IMAGE_COUNT = 6;
 export const LIGHTBOX_MAX_EDGE = 2400;
 
 export function getImageAlt(path: string) {
