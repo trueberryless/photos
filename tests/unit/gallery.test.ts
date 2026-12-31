@@ -5,6 +5,8 @@ import {
   getImageAlt,
   getImageAspectStyle,
   getImageLoading,
+  getLightboxSize,
+  LIGHTBOX_MAX_EDGE,
 } from "../../src/libs/gallery";
 
 describe("getImageAlt", () => {
@@ -39,5 +41,27 @@ describe("getImageAspectStyle", () => {
     expect(getImageAspectStyle({ height: 400, width: 600 })).toBe(
       "--width: 600; --height: 400;"
     );
+  });
+});
+
+describe("getLightboxSize", () => {
+  test("limits the longer edge and keeps the aspect ratio", () => {
+    const max = LIGHTBOX_MAX_EDGE;
+
+    expect(getLightboxSize({ height: max, width: max * 2 })).toEqual({
+      height: max / 2,
+      width: max,
+    });
+    expect(getLightboxSize({ height: max * 2, width: max })).toEqual({
+      height: max,
+      width: max / 2,
+    });
+  });
+
+  test("does not enlarge smaller images", () => {
+    expect(getLightboxSize({ height: 400, width: 600 })).toEqual({
+      height: 400,
+      width: 600,
+    });
   });
 });

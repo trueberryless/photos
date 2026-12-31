@@ -1,11 +1,12 @@
 ---
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import {
   getImageAlt,
   getImageAspectStyle,
   getImageLoading,
+  getLightboxSize,
 } from "~/libs/gallery";
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
@@ -21,12 +22,19 @@ const images = import.meta.glob<{ default: ImageMetadata }>(
     {Object.entries(images).map(async ([path, image], index) => {
       const { default: imageData } = await image();
 
+      const lightboxImage = await getImage({
+        src: imageData,
+        format: "webp",
+        ...getLightboxSize(imageData),
+      });
+
       return (
         <a
           style={getImageAspectStyle(imageData)}
-          href={imageData.src}
+          href={lightboxImage.src}
           target="_blank"
           data-fancybox="gallery"
+          data-type="image"
         >
           <Image
             format="webp"
